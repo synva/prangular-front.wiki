@@ -1,2 +1,39 @@
-Welcome to the prangular-front wiki!
-test
+`
+import { Injector, Injectable, ErrorHandler } from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import API from '../consts/api';
+import * as util from 'util';
+import { inspect } from 'util';
+
+@Injectable()
+export class GlobalErrorHandler implements ErrorHandler {
+
+  constructor (
+    private injector: Injector,
+    private http: HttpClient
+  ) {
+  }
+
+  handleError (error) {
+    const log = util.inspect(error);
+    if (log.indexOf('ExpressionChangedAfterItHasBeenCheckedError') > 0) {
+      console.log(log);
+      return;
+    }
+    const headers = new HttpHeaders({ 'content-type': 'application/json' });
+    const apiUrl = environment.endPoint + environment.baseApiUrl + API.LOG.WRITECLIENTLOG;
+    const ps = { ClientLogDetail: log };
+    this.http.post(apiUrl, ps, { headers }).subscribe();
+
+    const router = this.injector.get(Router);
+    if (router) {
+      router.navigate(['systemerror', 'S9000001']);
+    }
+    throw error;
+  }
+
+}
+`

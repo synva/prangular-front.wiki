@@ -1,4 +1,4 @@
-`
+``` javascript
 import { Injector, Injectable, ErrorHandler } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -36,4 +36,4 @@ export class GlobalErrorHandler implements ErrorHandler {
   }
 
 }
-`
+```

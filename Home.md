@@ -67,3 +67,32 @@ material.module.ts
 ```
 import { DragDropModule } from '@angular/cdk/drag-drop';
 ```
+
+launch.json
+
+``` json
+{
+  "version": "1.0.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome against localhost",
+      "url": "http://localhost:56009",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "chrome",
+      "request": "attach",
+      "name": "Unit tests",
+      "address": "localhost",
+      "port": 9222,
+      "sourceMaps": true,
+      "webRoot": "${workspaceRoot}",
+      "pathMapping": {
+        "/_karma_webpack_": "${workspaceRoot}"
+      }
+    }
+  ]
+}
+```

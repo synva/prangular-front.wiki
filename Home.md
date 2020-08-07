@@ -32,7 +32,7 @@ export class GlobalErrorHandler implements ErrorHandler {
 
     const router = this.injector.get(Router);
     if (router) {
-      router.navigate(['systemerror', 'S9000001']);
+      router.navigate(['systemerror', 'sth']);
     }
     throw error;
   }
@@ -51,3 +51,19 @@ module.ts
   ]
 ```
 
+dialog
+
+``` html
+<h1 mat-dialog-title cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragBoundary=".cdk-global-overlay-wrapper">
+  <label cdkDragHandle><i class="fa fa-info-circle"></i>{{title}}</label>
+  <button mat-icon-button mat-dialog-close tabindex="-1">
+    <i class="fa fa-close" style="font-size: 20px"></i>
+  </button>
+</h1>
+```
+
+material.module.ts
+
+```
+import { DragDropModule } from '@angular/cdk/drag-drop';
+```

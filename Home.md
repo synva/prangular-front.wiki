@@ -1,3 +1,5 @@
+globalErrorHandler.ts
+
 ``` javascript
 import { Injector, Injectable, ErrorHandler } from '@angular/core';
 import { Router } from '@angular/router';
@@ -37,3 +39,15 @@ export class GlobalErrorHandler implements ErrorHandler {
 
 }
 ```
+
+module.ts
+
+``` javascript
+  providers: [
+    {
+      provide: ErrorHandler,
+      useClass: GlobalErrorHandler
+    }
+  ]
+```
+
